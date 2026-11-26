@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inventory>
+    <mot id="1" lang="en">
+        <name>risque</name>
+    </mot>
+    <mot id="2" lang="en">
+        <name>actuel</name>
+    </mot>
+    <mot id="3" lang="en">
+        <name>cheval</name>
+    </mot>
+    <mot id="4" lang="en">
+        <name>paquet</name>
+    </mot>
+    <mot id="5" lang="en">
+        <name>examen</name>
+    </mot>
+    <mot id="6" lang="en">
+        <name>buveur</name>
+    </mot>
+    <mot id="7" lang="en">
+        <name>cabine</name>
+    </mot>
+</inventory>
