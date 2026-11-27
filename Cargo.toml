@@ -4,8 +4,10 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-quick-xml = "0.42.0"
+quick-xml = { version = "0.42.0", features = ["serialize"]}
+serde = { version = "1.0.229", features = ["derive"] }
 wasm-bindgen = "0.2.129"
+serde-xml-rs = "0.8.2"
 
 
 [lib]
