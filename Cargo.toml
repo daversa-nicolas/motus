@@ -9,7 +9,6 @@ serde = { version = "1.0.229", features = ["derive"] }
 wasm-bindgen = "0.2.129"
 serde-xml-rs = "0.8.2"
 
-
 [lib]
 name="product"
 path="src/lib.rs"
