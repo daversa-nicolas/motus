@@ -36,6 +36,8 @@ impl Inventory{
         }
     }
 
+    /*TODO: DEFINE A ARRAY TO USING IN CALCULE DBO TO INPUT THE SPLITTEN WORDS TO FIRST DIMENTION
+    */
     /*OPEN FILE DAO IN RUST in buffering mode
     • Optimisation des performances : Lorsqu'un programme (en Python, C, etc.)
      ou le système d'exploitation ouvre et lit/écrit un fichier,
@@ -69,26 +71,26 @@ impl Inventory{
 
         /* BEST WAY USE SERDE + QUICK :
         Approach::Memory::Usage
-Best For
-Streaming quick-xml + Vec
-Minimal memory(constant/low RAM)
----
-TODO this CHOIX
-Fast token scanning and manual filtering
-quick-xml + serde
-Moderate memory (builds data structs)
-Cleanest, typed Rust data structures
-----
-DOM Tree (roxmltree)
-Highest memory (full DOM in RAM)
-with :
-///// Query all <name> tags into a Vec:
-    let array: Vec<&str> = doc
-        .descendants()
-        .filter(|n| n.has_tag_name("name"))
-        .filter_map(|n| n.text())
-        .collect();///
-Querying arbitrary tags, XPath, and parent/child navigation*/
+        Best For
+        Streaming quick-xml + Vec
+        Minimal memory(constant/low RAM)
+        ---
+        USING this CHOIX:
+        Fast token scanning and manual filtering
+        quick-xml + serde
+        Moderate memory (builds data structs)
+        Cleanest, typed Rust data structures
+        ----
+        DOM Tree (roxmltree)
+        Highest memory (full DOM in RAM)
+        with :
+        ///// Query all <name> tags into a Vec:
+            let array: Vec<&str> = doc
+                .descendants()
+                .filter(|n| n.has_tag_name("name"))
+                .filter_map(|n| n.text())
+                .collect();///
+        Querying arbitrary tags, XPath, and parent/child navigation*/
 
         /*QUICK XML + SERDE access directy to i-eme field of XML Schema*/
         while i < inventory.mots.len() {
@@ -142,8 +144,7 @@ Querying arbitrary tags, XPath, and parent/child navigation*/
             assert_eq!(word, vec!["testig", "string"]);
         }
 
-        /* NO ARGUMENT IN TESTING BUT WITH TSTEST LIBRART IS
-        POSSIBLE , NEED LITTLE REDUNDANCY OF PROGRAM IN IMPL CLASS
+        /* NO ARGUMENT IN TESTING, NEED LITTLE REDUNDANCY OF PROGRAM IN IMPL CLASS
         NOTE LAST TESTING 2026-11-30:
         running 1 test
         this is the output of value : risque
