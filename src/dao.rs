@@ -2,7 +2,7 @@ use std::fs::File;
 use std::io::{ BufReader};
 use serde_xml_rs:: {from_str, from_reader, to_string};
 use serde::{Deserialize,Serialize};
-
+use ndarray::Array2;
 
 /*SCHEMA XML -> Rust
 NOTE:need rename inventory, because in Rust
@@ -15,6 +15,9 @@ too when will serialise*/
 struct Inventory{
     #[serde(rename = "mot",default)]
     mots:  Vec<Mot>,
+    // Serde will ignore this field in the XML schema
+    #[serde(skip)]
+    fixed_array_mots: Array2<char>,
 }
 
 /*NOTE PARENT inventory - CHILDREN mots NEED A SEPARATEDS struct*/
@@ -29,15 +32,42 @@ struct Mot{
 
 impl Inventory{
 
+    /*In Rust, an impl block is strictly a declaration area
+     for associated items (fn, const, type).
+      Executable statements such as let bindings cannot exist
+       outside of a function */
+
     /*IT S CONTRUCTOR OF CLASS Inventory*/
     pub fn new(str: String) -> Inventory {
         Inventory{
             mots: vec![Mot{id: "1".to_string(), name: str}],
+            fixed_array_mots: Array2::<char>::default((7, 6)),
         }
     }
 
     /*TODO: DEFINE A ARRAY TO USING IN CALCULE DBO TO INPUT THE SPLITTEN WORDS TO FIRST DIMENTION
     */
+    /* NOT EXIST IN RUST MUTLIDIMENTION ARRAY:
+    some SIMILARY IS VECTOR OF VECTOR :
+    let mut fixed_array_mots_xlm[[char;6];7;3]]=[];
+    USING LIBRARY ndarray :
+    $ cargo install ndarray
+    */
+    /*NOT POSSIBLE AS FIELD IN CLASS INVENTORY WITHOUT THE LIST
+    OF DECLARED FIELDS IN Struct : YOU NEED PUT INITIALISATION IN FUNCTION*/
+    /*VOID FUNCTION*/
+    pub fn create_matrix(i_rows:usize, j_column:usize,element_eme:char)  {
+
+        let mut fixed_array_mots = Array2::<char>::default((7, 6));
+
+        fixed_array_mots[[i_rows, j_column]]=element_eme;
+
+    }
+
+    pub fn split_field(&self, input_string: &str) -> Vec<char> {
+                input_string.chars().collect()
+    }
+
     /*OPEN FILE DAO IN RUST in buffering mode
     • Optimisation des performances : Lorsqu'un programme (en Python, C, etc.)
      ou le système d'exploitation ouvre et lit/écrit un fichier,
@@ -58,7 +88,8 @@ impl Inventory{
 
         assert!(buf_reader.capacity() > 0);
 
-        let mut i = 0;
+        let mut i: usize  = 0;
+        let mut j: usize = 0;
 
         //THIS IS FILE READER is have same struct Inventory
         let inventory: Inventory = quick_xml::de::from_reader(buf_reader)?;
@@ -91,14 +122,20 @@ impl Inventory{
                 .filter_map(|n| n.text())
                 .collect();///
         Querying arbitrary tags, XPath, and parent/child navigation*/
-
+        // In a test or consumer function:
+        let inventory = Inventory::new("sample".to_string());
         /*QUICK XML + SERDE access directy to i-eme field of XML Schema*/
         while i < inventory.mots.len() {
-                let streme = &inventory.mots[i].name;
-                println!("{}", streme);
-                //TODO TESTING ON VALUE INPUT FROM XML
-                i=i+1;
 
+            let streme = &inventory.mots[i].name;
+            println!("{}", streme);
+
+            //TODO CALLING FUNTIONC create_matrix TO ASSIGNMENT A SPLIT VALUE TO ARRAY
+            while j < inventory.split_field(&streme).len() {
+                Self::create_matrix(i, j,inventory.split_field(&streme)[j]);
+            }
+            j=0;
+            i=i+1;
         }
 
         /*Self::function(...)
@@ -126,12 +163,26 @@ impl Inventory{
         /*METHOD OUTPUT INTERELY ARRAY DAO*/
 
     }
+/*
 
-
+    pub fn export_array(&self:fixed_array: Vec<char>) -> Vec<char> {
+        fixed_array_dummy
+    }
+*/
 
     // testing Outside impl (at the bottom)
     // Yes
     // Standard Rust convention across all official crates an
+
+
+    // Correct (Getter returning reference to an existing field
+    // in this case instance interely instanced in fn open_with_serde):
+    pub fn export_array(inventory: Inventory) -> Array2<char> {
+        inventory.fixed_array_mots
+    }
+
+
+
 
     #[cfg(test)]
 
