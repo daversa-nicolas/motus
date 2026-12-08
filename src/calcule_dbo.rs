@@ -1,7 +1,7 @@
 use ndarray::Array2;
 use ndarray::Array3;
 
-
+/*TODO IMPORT THE FIXED ARRAY FROM CLASS Inventory with data immuable*/
 struct calcule_dbo{
     letter: char,
     fixed_array_dao: Array2<char>,

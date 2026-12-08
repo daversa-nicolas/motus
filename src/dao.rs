@@ -1,8 +1,7 @@
 use std::fs::File;
 use std::io::{ BufReader};
-use serde_xml_rs:: {from_str, from_reader, to_string};
 use serde::{Deserialize,Serialize};
-use ndarray::Array2;
+use ndarray::{array, Array2, Array1};
 
 /*SCHEMA XML -> Rust
 NOTE:need rename inventory, because in Rust
@@ -56,11 +55,10 @@ impl Inventory{
     /*NOT POSSIBLE AS FIELD IN CLASS INVENTORY WITHOUT THE LIST
     OF DECLARED FIELDS IN Struct : YOU NEED PUT INITIALISATION IN FUNCTION*/
     /*VOID FUNCTION*/
-    pub fn create_matrix(i_rows:usize, j_column:usize,element_eme:char)  {
+    pub fn create_matrix(fixed_array_dummy: &mut Array2<char>, i_rows:usize, j_column:usize, element_eme: char)  {
 
-        let mut fixed_array_mots = Array2::<char>::default((7, 6));
 
-        fixed_array_mots[[i_rows, j_column]]=element_eme;
+        fixed_array_dummy[[i_rows, j_column]]=element_eme;
 
     }
 
@@ -122,7 +120,13 @@ impl Inventory{
                 .filter_map(|n| n.text())
                 .collect();///
         Querying arbitrary tags, XPath, and parent/child navigation*/
+
+
+
+        let mut fixed_array_mots = Array2::<char>::default((7, 6));
+
         // In a test or consumer function:
+
         let inventory = Inventory::new("sample".to_string());
         /*QUICK XML + SERDE access directy to i-eme field of XML Schema*/
         while i < inventory.mots.len() {
@@ -132,7 +136,8 @@ impl Inventory{
 
             //TODO CALLING FUNTIONC create_matrix TO ASSIGNMENT A SPLIT VALUE TO ARRAY
             while j < inventory.split_field(&streme).len() {
-                Self::create_matrix(i, j,inventory.split_field(&streme)[j]);
+                let mut array_unix_slitted:char = inventory.split_field(&streme)[j];
+                Self::create_matrix(&mut fixed_array_mots, i, j, array_unix_slitted);
             }
             j=0;
             i=i+1;
@@ -177,7 +182,7 @@ impl Inventory{
 
     // Correct (Getter returning reference to an existing field
     // in this case instance interely instanced in fn open_with_serde):
-    pub fn export_array(inventory: Inventory) -> Array2<char> {
+    pub fn get_array(inventory: Inventory) -> Array2<char> {
         inventory.fixed_array_mots
     }
 
