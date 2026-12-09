@@ -1,4 +1,5 @@
 mod dao;
+mod calcule_dbo;
 use wasm_bindgen::prelude::*;
 use std::clone::Clone;
 

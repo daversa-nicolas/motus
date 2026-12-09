@@ -9,9 +9,12 @@ struct is always uppercase, so will mismatshc when
 you serialise (= transfer Struct Rust --> XML)
 - in any case you need always same name of fields
 too when will serialise*/
+
+/*TODO DECIDE IF DEFAULT CONSTRUCTOR IN COMPILER CONSISTENCY OR
+   DECLARING EXPLICIT CONSCTRUCTOR BY DEFAULT*/
 #[derive(Deserialize, Serialize,Debug)]
 #[serde(rename = "inventory")]
-struct Inventory{
+pub struct Inventory{
     #[serde(rename = "mot",default)]
     mots:  Vec<Mot>,
     // Serde will ignore this field in the XML schema
@@ -21,7 +24,7 @@ struct Inventory{
 
 /*NOTE PARENT inventory - CHILDREN mots NEED A SEPARATEDS struct*/
 #[derive(Deserialize, Serialize,Debug)]
-struct Mot{
+pub struct Mot{
     #[serde(rename = "@id")]
     id:  String,
     /*case of same name tags xml= name fields Rust,
@@ -36,11 +39,21 @@ impl Inventory{
       Executable statements such as let bindings cannot exist
        outside of a function */
 
-    /*IT S CONTRUCTOR OF CLASS Inventory*/
-    pub fn new(str: String) -> Inventory {
+    /*THIS IS DEFAULT CONSTRUCTOR : can using
+    all fields and methods :
+    this consent you instantiate an empty inventory first
+    */
+    impl Inventory {
+        pub fn empty() -> Self {
+            Self::default()
+        }
+    }
+    /*IT S CONTRUCTOR OF CLASS Inventory no-dependecny injection from
+    calcule_dbo : dims IS A TUPLE*/
+    pub fn new(str: String, dims: (usize, usize)) -> Inventory {
         Inventory{
             mots: vec![Mot{id: "1".to_string(), name: str}],
-            fixed_array_mots: Array2::<char>::default((7, 6)),
+            fixed_array_mots: Array2::<char>::default(dims),
         }
     }
 
@@ -56,10 +69,7 @@ impl Inventory{
     OF DECLARED FIELDS IN Struct : YOU NEED PUT INITIALISATION IN FUNCTION*/
     /*VOID FUNCTION*/
     pub fn create_matrix(fixed_array_dummy: &mut Array2<char>, i_rows:usize, j_column:usize, element_eme: char)  {
-
-
         fixed_array_dummy[[i_rows, j_column]]=element_eme;
-
     }
 
     pub fn split_field(&self, input_string: &str) -> Vec<char> {
@@ -78,7 +88,7 @@ impl Inventory{
          le buffer est plein ou que le fichier est fermé.
          Instead of calling File::open_buffered(...),
          use BufReader::new(File::open(...)?):*/
-    fn open_with_serde()-> Result<(), Box<dyn std::error::Error>>{
+    pub fn open_with_serde(&mut self, dims: (usize,usize))-> Result<(), Box<dyn std::error::Error>>{
         let f = File::open("src/assets/mots-series.xml")?;
         let buf_reader = BufReader::new(f);
         // reader.capacity() returns the internal buffer size
@@ -90,7 +100,7 @@ impl Inventory{
         let mut j: usize = 0;
 
         //THIS IS FILE READER is have same struct Inventory
-        let inventory: Inventory = quick_xml::de::from_reader(buf_reader)?;
+        let mut inventory: Inventory = quick_xml::de::from_reader(buf_reader)?;
 
         /*
         THIS READER WITHOUR QUICK XML LIBRARY
@@ -123,21 +133,25 @@ impl Inventory{
 
 
 
-        let mut fixed_array_mots = Array2::<char>::default((7, 6));
+        // let mut fixed_array_mots = Array2::<char>::default((7, 6));
 
-        // In a test or consumer function:
-
-        let inventory = Inventory::new("sample".to_string());
+        /*NOTE ONLY FOR SERDE :
+        the array initialized by Serde has size (0, 0),
+        you cannot write into row i or column j
+        without panicking (out of bounds):
+        YOU NEED REDIMENSIONING IT*/
+        inventory.fixed_array_mots=Array2::<char>::default(dims);
         /*QUICK XML + SERDE access directy to i-eme field of XML Schema*/
         while i < inventory.mots.len() {
 
             let streme = &inventory.mots[i].name;
             println!("{}", streme);
 
-            //TODO CALLING FUNTIONC create_matrix TO ASSIGNMENT A SPLIT VALUE TO ARRAY
+            //CALLING FUNCTION create_matrix TO ASSIGNMENT A SPLIT VALUE TO ARRAY
             while j < inventory.split_field(&streme).len() {
-                let mut array_unix_slitted:char = inventory.split_field(&streme)[j];
-                Self::create_matrix(&mut fixed_array_mots, i, j, array_unix_slitted);
+                let mut array_unix_spitted:char = inventory.split_field(&streme)[j];
+                Self::create_matrix(&mut inventory.fixed_array_mots, i, j, array_unix_spitted);
+                j=j+1;
             }
             j=0;
             i=i+1;
@@ -152,6 +166,7 @@ impl Inventory{
 
         let word = Self::split_string("testig string");
         println!("{:?}", word);
+
         Ok(())
 
     }
@@ -163,29 +178,28 @@ impl Inventory{
             /*DEFINED A ARRAY VARIABLR TYPE w TO OUTOUP*/
             let w: Vec<&str> = string_json.split(' ').collect();
             w
-
         }
-        /*METHOD OUTPUT INTERELY ARRAY DAO*/
 
-    }
-/*
+        /*METHODS OUTPUT FIELDS , METHODS DAO*/
+        // Correct (Getter returning reference to an existing field
+        // in this case instance interely instanced in fn open_with_serde):
+        pub fn get_array(&self) -> &Array2<char> {
+            &self.fixed_array_mots
+        }
 
-    pub fn export_array(&self:fixed_array: Vec<char>) -> Vec<char> {
-        fixed_array_dummy
-    }
-*/
+
+
+
+}
+
+
+
+/*OUTSIDE INVENTORY CLASS*/
+
 
     // testing Outside impl (at the bottom)
     // Yes
     // Standard Rust convention across all official crates an
-
-
-    // Correct (Getter returning reference to an existing field
-    // in this case instance interely instanced in fn open_with_serde):
-    pub fn get_array(inventory: Inventory) -> Array2<char> {
-        inventory.fixed_array_mots
-    }
-
 
 
 
@@ -235,10 +249,3 @@ impl Inventory{
             }
 
         }
-
-
-
-
-
-
-
