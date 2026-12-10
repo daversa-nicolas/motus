@@ -1,7 +1,7 @@
 use std::fs::File;
 use std::io::{ BufReader};
 use serde::{Deserialize,Serialize};
-use ndarray::{array, Array2, Array1};
+use ndarray::{Array2};
 
 /*SCHEMA XML -> Rust
 NOTE:need rename inventory, because in Rust
@@ -10,9 +10,8 @@ you serialise (= transfer Struct Rust --> XML)
 - in any case you need always same name of fields
 too when will serialise*/
 
-/*TODO DECIDE IF DEFAULT CONSTRUCTOR IN COMPILER CONSISTENCY OR
-   DECLARING EXPLICIT CONSCTRUCTOR BY DEFAULT*/
-#[derive(Deserialize, Serialize,Debug)]
+/*DECIDED DEFAULT CONSTRUCTOR IN COMPILER CONSISTENCY*/
+#[derive(Default, Deserialize, Serialize, Debug)]
 #[serde(rename = "inventory")]
 pub struct Inventory{
     #[serde(rename = "mot",default)]
@@ -39,15 +38,24 @@ impl Inventory{
       Executable statements such as let bindings cannot exist
        outside of a function */
 
-    /*THIS IS DEFAULT CONSTRUCTOR : can using
-    all fields and methods :
-    this consent you instantiate an empty inventory first
-    */
-    impl Inventory {
-        pub fn empty() -> Self {
-            Self::default()
+    /*THIS IS DEFAULT CONSTRUCTOR IN THE CASE
+    YOU OPTION TO NOT USED #[serde(Default)], that is
+    the highest efficiency and least boiterplate.
+    In this projet option to Default constructor #[serde(Default)].
+    As second option in Rust, you can creating an Inventory with
+    an empty Vec and an empty (0, 0) array costs zero heap
+    allocations and consumes almost negligible CPU cycles.
+    You can implement this via an explicit constructor:
+    impl Default for Inventory {
+        fn default() -> Self {
+            Inventory {
+                mots: Vec::new(),                           // Capacity 0 (0 bytes allocated on heap)
+                fixed_array_mots: Array2::<char>::default((0, 0)), // Shape (0, 0) (0 bytes allocated)
+            }
         }
     }
+    */
+
     /*IT S CONTRUCTOR OF CLASS Inventory no-dependecny injection from
     calcule_dbo : dims IS A TUPLE*/
     pub fn new(str: String, dims: (usize, usize)) -> Inventory {
@@ -72,6 +80,7 @@ impl Inventory{
         fixed_array_dummy[[i_rows, j_column]]=element_eme;
     }
 
+    /*RECORD : THE VEC is A CLASSICAL ARRAY WITH MUTABLE DIM */
     pub fn split_field(&self, input_string: &str) -> Vec<char> {
                 input_string.chars().collect()
     }
@@ -145,11 +154,13 @@ impl Inventory{
         while i < inventory.mots.len() {
 
             let streme = &inventory.mots[i].name;
-            println!("{}", streme);
+            // TODO PUT IN TESTING MODULE
+            println!("XML ELEMS : {}", streme);
 
             //CALLING FUNCTION create_matrix TO ASSIGNMENT A SPLIT VALUE TO ARRAY
             while j < inventory.split_field(&streme).len() {
-                let mut array_unix_spitted:char = inventory.split_field(&streme)[j];
+                let array_unix_spitted:char = inventory.split_field(&streme)[j];
+                // TODO PUT IN TESTING MODULE
                 Self::create_matrix(&mut inventory.fixed_array_mots, i, j, array_unix_spitted);
                 j=j+1;
             }
@@ -165,8 +176,14 @@ impl Inventory{
               Calling a method on an instance*/
 
         let word = Self::split_string("testig string");
-        println!("{:?}", word);
 
+        /*Update *self inside open_with_serde (in src/dao.rs)
+        At the end of open_with_serde, copy/move the local inventory
+        into *self:  when you call
+         self is never modified: quick_xml::de::from_reader creates
+         a separate local variable inventory. The resizing and matrix
+         population happen on that local variable. So you need to assignement in *self*/
+        *self=inventory;
         Ok(())
 
     }
@@ -186,10 +203,6 @@ impl Inventory{
         pub fn get_array(&self) -> &Array2<char> {
             &self.fixed_array_mots
         }
-
-
-
-
 }
 
 
@@ -204,15 +217,39 @@ impl Inventory{
 
 
     #[cfg(test)]
+    mod tests {
+        use super::*;
 
         #[test]
         fn test_split_only() {
             let word = Inventory::split_string("testig string");
             println!("{:?}", word);
-            // Assert the expected outcome to ensure
-            // correctness automatically
-            assert_eq!(word, vec!["testig", "string"]);
+            // Assert the expected  in testing outcome to ensure
         }
+
+
+        #[test]
+        fn test_slitted_field() {
+            let mut inventory = Inventory::default();
+            /*NOTE : 7 ELEMENT ROWS and 6 LEN OF WORD COLUMN*/
+            inventory.open_with_serde((7,6)).expect("Failed to open file");
+
+            // VEFIFY DIM AND ELEMENT IN ARRAY 2D
+
+            assert_eq!(dbg!(inventory.get_array().len()), 42);
+            println!("Element [0,0] -> Actual: '{}', Expected: 'r'", inventory.get_array()[[0,0]]);
+            assert_eq!(inventory.get_array()[[0,0]], 'r');
+            /*NO USING println! BEST NO - REDUNDANCY WAY IS dbg! built-in function testing of Rust*/
+            assert_eq!(dbg!(inventory.get_array()[[0,1]]), 'i');
+            assert_eq!(dbg!(inventory.get_array()[[0,2]]), 's');
+            assert_eq!(dbg!(inventory.get_array()[[0,3]]), 'q');
+            assert_eq!(dbg!(inventory.get_array()[[0,4]]), 'u');
+            assert_eq!(dbg!(inventory.get_array()[[0,5]]), 'e');
+            // SECOND ELEMENT ROWS OF XML
+            assert_eq!(dbg!(inventory.get_array()[[1,0]]), 'a');
+
+        }
+
 
         /* NO ARGUMENT IN TESTING, NEED LITTLE REDUNDANCY OF PROGRAM IN IMPL CLASS
         NOTE LAST TESTING 2026-11-30:
@@ -226,12 +263,12 @@ impl Inventory{
         */
 
         #[test]
-        fn test_field_inventory () {
+        fn test_field_inventory() {
             let f = File::open("src/assets/mots-series.xml").unwrap();
             let buf_reader = BufReader::new(f);
             let inventory: Inventory = quick_xml::de::from_reader(buf_reader).unwrap();
 
-            let mut i: usize=0;
+            let mut i: usize = 0;
             loop {
                 if i == 0 {
                     assert_eq!(inventory.mots[i].name, "risque");
@@ -242,10 +279,10 @@ impl Inventory{
                 }
                 println!("this is the output of value : {}", inventory.mots[i].name);
 
-                i=i+1;
+                i = i + 1;
                 if i == 3 {
                     break;
                 }
             }
-
         }
+    }

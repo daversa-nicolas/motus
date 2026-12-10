@@ -3,7 +3,7 @@ use ndarray::Array3;
 use crate::dao::Inventory;
 /*IMPORT THE FIXED ARRAY FROM CLASS Inventory with data immuable: use crate*/
 
-struct Calcule_dbo{
+struct CalculeDbo{
     letter: char,
     /*ALREADY INITIALISED fixed array_dao in dim IN Inventory class constructor
     NOT NEED HERE AS FIELD
@@ -13,11 +13,11 @@ struct Calcule_dbo{
     inventory: Inventory,
 }
 
-impl Calcule_dbo{
+impl CalculeDbo{
 
     // DEFAULT CONTRUCTOR
-    fn new(muted_array: Array3<char>, letter: char, inventory: Inventory) -> Calcule_dbo{
-        Calcule_dbo {
+    fn new(muted_array: Array3<char>, letter: char, inventory: Inventory) -> CalculeDbo{
+        CalculeDbo {
             muted_array,
             letter,
             inventory,
@@ -30,13 +30,17 @@ impl Calcule_dbo{
        WHERE USING FIRST ARRAY fixed_array_mots*/
     pub fn import_fixed_dao(&self) -> &Array2<char> {
 
-        // phase 1: Create empty instance (zero heap overhead)
+        /* phase 1: Create empty instance (zero heap overhead)
+        USED #[serde(Default)]*/
         let mut inventory = Inventory::default();
+
         // phase 2: redim field array , that initialise in defaul (0,0)
+        /*NOTE : 7 ELEMENT ROWS and 6 LEN OF WORD COLUMN*/
         inventory.open_with_serde((7,6)).expect("Failed to open inventory");
 
         println!("ARRAY LEN OF ALL ELEMENT : {}", inventory.get_array().len());
         self.inventory.get_array()
+
     }
 
 }
@@ -49,27 +53,34 @@ impl Calcule_dbo{
 
     #[test]
     fn test_fixed_dao() {
-        use super::*;
+
         use crate::dao::Inventory;
-           /*TODO TESTING OUTPUT OF FIXED ARRAY fixed_array_dao
+           /*TESTING OUTPUT OF FIXED ARRAY fixed_array_dao
          FOR NUMERICAL CALCULE IN INPUT FROM DOM*/
 
-        let mut inventory=Inventory::new("motus_test".to_string(),(7,6));
+        /* phase 1: Create empty instance (zero heap overhead)
+           USED #[serde(Default)]*/
+        let mut inventory = Inventory::default();
 
-        inventory.open_with_serde();
+        // phase 2: redim field array , that initialise in defaul (0,0)
+        inventory.open_with_serde((7,6)).expect("Failed to open inventory");
 
-        // 1. Print total number of elements:
-        println!("Array length (total elements): {}", inventory.get_array().len());
+        println!("ARRAY LEN OF ALL ELEMENT : {}", inventory.get_array().len());
+        inventory.get_array();
 
-        // 2. Print dimensions / shape (rows, columns):
-        println!("Array shape (dim):\n{:?}", inventory.get_array().dim());
+        /*EXPECTED :
+        ARRAY LEN OF ALL ELEMENT : 42
+        ARRAY LEN ELEMENT [1,1]: c
+        ARRAY LEN ELEMENT [1,2]: t
+        ARRAY LEN ELEMENT [1,3]: u
+        test calcule_dbo::test_fixed_dao ... ok
 
-        // 4. Pretty-print the array content (multi-line) #? ALL VALUE :
-        println!("Array pretty content:\n{:#?}", inventory.get_array());
+        test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
 
-        //5 output only one element
-        println!("Array one element : {}", inventory.get_array()[[1,1]]);
+        */
+        println!("ARRAY LEN ELEMENT [1,1]: {}", inventory.get_array()[[1,1]]);
+        println!("ARRAY LEN ELEMENT [1,2]: {}", inventory.get_array()[[1,2]]);
+        println!("ARRAY LEN ELEMENT [1,3]: {}", inventory.get_array()[[1,3]]);
+        assert_eq!(inventory.get_array()[[1,1]], 'c');
 
-
-        assert_eq!(inventory.get_array()[[1,1]], 'i');
     }
