@@ -75,14 +75,23 @@ impl Inventory{
     */
     /*NOT POSSIBLE AS FIELD IN CLASS INVENTORY WITHOUT THE LIST
     OF DECLARED FIELDS IN Struct : YOU NEED PUT INITIALISATION IN FUNCTION*/
-    /*VOID FUNCTION*/
+
+    /*VOID FUNCTION PASSING ARRAY ARGUMENT DUMMY BY REFERENCE:
+     &mut (MUTABLE REFENCE), any modification made through fixed_array_dummy
+     directly modifies inventory.fixed_array_mots :
+     fixed_array_dummy only exists as the parameter name
+     inside create_matrix during function execution:
+     No new matrix is created when calling create_matrix.
+     OF THIS THE EFFICIENT DESALLOCATION OF MEMORY IN RUST :
+     NO NEED GARBAGE COLLECTION.
+    */
     pub fn create_matrix(fixed_array_dummy: &mut Array2<char>, i_rows:usize, j_column:usize, element_eme: char)  {
         fixed_array_dummy[[i_rows, j_column]]=element_eme;
     }
 
     /*RECORD : THE VEC is A CLASSICAL ARRAY WITH MUTABLE DIM */
     pub fn split_field(&self, input_string: &str) -> Vec<char> {
-                input_string.chars().collect()
+        input_string.chars().collect()
     }
 
     /*OPEN FILE DAO IN RUST in buffering mode
@@ -153,13 +162,14 @@ impl Inventory{
         /*QUICK XML + SERDE access directy to i-eme field of XML Schema*/
         while i < inventory.mots.len() {
 
-            let streme = &inventory.mots[i].name;
+            let str_XML_eme: &String = &inventory.mots[i].name;
             // TODO PUT IN TESTING MODULE
-            println!("XML ELEMS : {}", streme);
+            println!("XML ELEMS : {}", str_XML_eme);
 
             //CALLING FUNCTION create_matrix TO ASSIGNMENT A SPLIT VALUE TO ARRAY
-            while j < inventory.split_field(&streme).len() {
-                let array_unix_spitted:char = inventory.split_field(&streme)[j];
+            while j < inventory.split_field(&str_XML_eme).len() {
+                // J-EME CHAR OF I-EME ELEMENT OF XML assignement in array_unix_spitted: char
+                let array_unix_spitted:char = inventory.split_field(&str_XML_eme)[j];
                 // TODO PUT IN TESTING MODULE
                 Self::create_matrix(&mut inventory.fixed_array_mots, i, j, array_unix_spitted);
                 j=j+1;
@@ -188,101 +198,108 @@ impl Inventory{
 
     }
 
-        /*ASSIGEMENT METHOD TO  MLTIDIMARRAY OF DATA AFTER SPITTING STRING SINGLE FIELD
-        */
+    /*ASSIGEMENT METHOD TO  MLTIDIMARRAY OF DATA AFTER SPITTING STRING SINGLE FIELD
+    */
 
-        fn split_string(string_json: &str) -> Vec<&str> {
-            /*DEFINED A ARRAY VARIABLR TYPE w TO OUTOUP*/
-            let w: Vec<&str> = string_json.split(' ').collect();
-            w
-        }
+    fn split_string(string_json: &str) -> Vec<&str> {
+        /*DEFINED A ARRAY VARIABLR TYPE w TO OUTOUP*/
+        let w: Vec<&str> = string_json.split(' ').collect();
+        w
+    }
 
-        /*METHODS OUTPUT FIELDS , METHODS DAO*/
-        // Correct (Getter returning reference to an existing field
-        // in this case instance interely instanced in fn open_with_serde):
-        pub fn get_array(&self) -> &Array2<char> {
-            &self.fixed_array_mots
-        }
+    /*METHODS OUTPUT FIELDS , METHODS DAO*/
+    // Correct (Getter returning reference to an existing field
+    // in this case instance interely instanced in fn open_with_serde):
+    pub fn get_array(&self) -> &Array2<char> {
+        &self.fixed_array_mots
+        // TODO testing using fixed_array_dummy[[i_rows, j_column]]=element_eme;
+        // and why fixed_array_dummy is updated as fixed_array_dummy? are 2 matrix or one ?
+    }
+
 }
-
 
 
 /*OUTSIDE INVENTORY CLASS*/
 
-
-    // testing Outside impl (at the bottom)
-    // Yes
-    // Standard Rust convention across all official crates an
-
+// testing Outside impl (at the bottom)
+// Yes
+// Standard Rust convention across all official crates an
 
 
-    #[cfg(test)]
-    mod tests {
-        use super::*;
 
-        #[test]
-        fn test_split_only() {
-            let word = Inventory::split_string("testig string");
-            println!("{:?}", word);
-            // Assert the expected  in testing outcome to ensure
-        }
+#[cfg(test)]
+mod tests {
+    use super::*;
 
-
-        #[test]
-        fn test_slitted_field() {
-            let mut inventory = Inventory::default();
-            /*NOTE : 7 ELEMENT ROWS and 6 LEN OF WORD COLUMN*/
-            inventory.open_with_serde((7,6)).expect("Failed to open file");
-
-            // VEFIFY DIM AND ELEMENT IN ARRAY 2D
-
-            assert_eq!(dbg!(inventory.get_array().len()), 42);
-            println!("Element [0,0] -> Actual: '{}', Expected: 'r'", inventory.get_array()[[0,0]]);
-            assert_eq!(inventory.get_array()[[0,0]], 'r');
-            /*NO USING println! BEST NO - REDUNDANCY WAY IS dbg! built-in function testing of Rust*/
-            assert_eq!(dbg!(inventory.get_array()[[0,1]]), 'i');
-            assert_eq!(dbg!(inventory.get_array()[[0,2]]), 's');
-            assert_eq!(dbg!(inventory.get_array()[[0,3]]), 'q');
-            assert_eq!(dbg!(inventory.get_array()[[0,4]]), 'u');
-            assert_eq!(dbg!(inventory.get_array()[[0,5]]), 'e');
-            // SECOND ELEMENT ROWS OF XML
-            assert_eq!(dbg!(inventory.get_array()[[1,0]]), 'a');
-
-        }
+    #[test]
+    fn test_split_only() {
+        let _word = Inventory::split_string("testig string");
+        println!("{:?}", word);
+        // Assert the expected  in testing outcome to ensure
+    }
 
 
-        /* NO ARGUMENT IN TESTING, NEED LITTLE REDUNDANCY OF PROGRAM IN IMPL CLASS
-        NOTE LAST TESTING 2026-11-30:
-        running 1 test
-        this is the output of value : risque
-        this is the output of value : actuel
-        this is the output of value : cheval
-        test dao::test_field_inventory ... ok
+    #[test]
+    fn test_slitted_field() {
+        let mut inventory = Inventory::default();
+        /*NOTE : 7 ELEMENT ROWS and 6 LEN OF WORD COLUMN*/
+        inventory.open_with_serde((7,6)).expect("Failed to open file");
 
-        test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
-        */
+        // VEFIFY DIM AND ELEMENT IN ARRAY 2D
 
-        #[test]
-        fn test_field_inventory() {
-            let f = File::open("src/assets/mots-series.xml").unwrap();
-            let buf_reader = BufReader::new(f);
-            let inventory: Inventory = quick_xml::de::from_reader(buf_reader).unwrap();
+        assert_eq!(dbg!(inventory.get_array().len()), 42);
+        println!("Element [0,0] -> Actual: '{}', Expected: 'r'", inventory.get_array()[[0,0]]);
+        assert_eq!(inventory.get_array()[[0,0]], 'r');
+        /*NO USING println! BEST NO - REDUNDANCY WAY IS dbg! built-in function testing of Rust*/
+        assert_eq!(dbg!(inventory.get_array()[[0,1]]), 'i');
+        assert_eq!(dbg!(inventory.get_array()[[0,2]]), 's');
+        assert_eq!(dbg!(inventory.get_array()[[0,3]]), 'q');
+        assert_eq!(dbg!(inventory.get_array()[[0,4]]), 'u');
+        assert_eq!(dbg!(inventory.get_array()[[0,5]]), 'e');
+        // SECOND ELEMENT ROWS OF XML
+        assert_eq!(dbg!(inventory.get_array()[[1,0]]), 'a');
+        // LAST ELEMENT ROWS columns OF XML
+        assert_eq!(dbg!(inventory.get_array()[[6,3]]), 'i');
+        assert_eq!(dbg!(inventory.get_array()[[6,4]]), 'n');
+        assert_eq!(dbg!(inventory.get_array()[[6,5]]), 'e');
 
-            let mut i: usize = 0;
-            loop {
-                if i == 0 {
-                    assert_eq!(inventory.mots[i].name, "risque");
-                } else if i == 1 {
-                    assert_eq!(inventory.mots[i].name, "actuel");
-                } else if i == 2 {
-                    assert_eq!(inventory.mots[i].name, "cheval");
-                }
-                println!("this is the output of value : {}", inventory.mots[i].name);
 
-                i = i + 1;
-                if i == 3 {
-                    break;
-                }
+
+    }
+
+
+    /* NO ARGUMENT IN TESTING, NEED LITTLE REDUNDANCY OF PROGRAM IN IMPL CLASS
+    NOTE LAST TESTING 2026-11-30:
+    running 1 test
+    this is the output of value : risque
+    this is the output of value : actuel
+    this is the output of value : cheval
+    test dao::test_field_inventory ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+    */
+
+    #[test]
+    fn test_field_inventory() {
+        let f = File::open("src/assets/mots-series.xml").unwrap();
+        let buf_reader = BufReader::new(f);
+        let inventory: Inventory = quick_xml::de::from_reader(buf_reader).unwrap();
+
+        let mut i: usize = 0;
+        loop {
+            if i == 0 {
+                assert_eq!(inventory.mots[i].name, "risque");
+            } else if i == 1 {
+                assert_eq!(inventory.mots[i].name, "actuel");
+            } else if i == 2 {
+                assert_eq!(inventory.mots[i].name, "cheval");
+            }
+            println!("this is the output of value : {}", inventory.mots[i].name);
+
+            i = i + 1;
+            if i == 3 {
+                break;
             }
         }
     }
+}
