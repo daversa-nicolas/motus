@@ -1,9 +1,23 @@
-use ndarray::Array2;
+use std::ffi::c_void;
+/*.f() method on dimension tuples (like (20, 6, 1)) is an
+ extension method provided by the ShapeBuilder trait in
+  the ndarray crate.*/
+use ndarray::{array, Array2, ShapeBuilder};
 use ndarray::Array3;
-use crate::dao::Inventory;
 /*IMPORT THE FIXED ARRAY FROM CLASS Inventory with data immuable: use crate*/
+use crate::dao::Inventory;
+/*IMPORT THE MUTABLE INPUT ARRAY FROM CLASS Lettre with data muable: use crate
+In Rust, src/lib.rs is the crate root (represented by crate). It is not
+a submodule named lib.
+*/
+use crate::*;
 
-struct CalculeDbo{
+
+
+
+
+
+pub struct CalculeDbo{
     letter: char,
     /*ALREADY INITIALISED fixed array_dao in dim IN Inventory class constructor
     NOT NEED HERE AS FIELD
@@ -13,9 +27,29 @@ struct CalculeDbo{
     inventory: Inventory,
 }
 
+/* HERE ONLY  THE DEFAULT CONSTRUCTOR :
+ impl Default for CalculeDbo is a trait
+ implementation block, not a general class method block;
+ YOU CAN TOO DISTINGUISCING THE DEFAULT CONSTRUCTOR
+ new ( in named ) and COMPLETLELY CONSTRUCTOR completely_new (
+ named in distinguished mode ) to HAVE THE CALLING TO ONLY ONE CONSTRUCTOR
+ : NO OVERLOADING EXISTING IN RUST.
+ Default CONSTRUCTOR  trait only OUTSIDE CLASS
+ */
+impl Default for CalculeDbo {
+    // Zero-argument default constructor
+    fn default() -> Self {
+        CalculeDbo {
+            letter: ' ',
+            muted_array: Array3::default((20, 6, 1).f()),
+            inventory: Inventory::default(),
+        }
+    }
+}
+
 impl CalculeDbo{
 
-    // DEFAULT CONTRUCTOR
+    // CONSTRUCTOR COMPLETELY IN CLASS
     fn new(muted_array: Array3<char>, letter: char, inventory: Inventory) -> CalculeDbo{
         CalculeDbo {
             muted_array,
@@ -25,9 +59,12 @@ impl CalculeDbo{
     }
 
     /* TODO using arrayBasical from class dao to arrayCalcule
-       choix  assignement  in dao class,
-       REFACTORING NEED BETTERS INSTANCE, DECLARING IN TO NEAR
-       WHERE USING FIRST ARRAY fixed_array_mots*/
+    choix  assignement  in dao class,
+    REFACTORING NEED BETTERS INSTANCE, DECLARING IN TO NEAR
+    WHERE USING FIRST ARRAY fixed_array_mots*/
+
+
+
     pub fn import_fixed_dao(&self) -> &Array2<char> {
 
         /* phase 1: Create empty instance (zero heap overhead)
@@ -42,6 +79,14 @@ impl CalculeDbo{
         self.inventory.get_array()
 
     }
+
+
+
+    // pub fn comparing_array3(&self) ->Self   {
+    //     self.muted_array;
+    // }
+
+
 
 }
 

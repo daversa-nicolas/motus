@@ -1,4 +1,4 @@
-import init, {Lettres} from './pkg/product.js';
+import init, {Lettres, CalculeDbo} from './pkg/product.js';
 
 
 async function run() {
@@ -49,11 +49,19 @@ export function handleClickProduct() {
     /*instanced class Lettre to acces methods*/
     /*TRY DUMMY ARRAY - BETTER SINGLE FIELD*/
     /*THIS IS IMPORTED CLASS FROM RUST -> WASM -> TO TS*/
+    /*
+    INPUT arrayLettre IN THIS CONSTRUCTOR of LETTER CLASS
+        #[wasm_bindgen(constructor)]
+        pub fn new(lettre: String, lettre2: String, list_letters: Vec<String>) -> Lettres {
+    */
 
-    const lettreObject = new Lettres("Atest", "Btest", arrayLettre);
+        const lettreObject = new Lettres("Atest", "Btest", arrayLettre);
+        const calculeDboObject = new CalculeDbo();
 
     try {
-        /*IN typescript impossible videly elemelent so testing before*/
+        /*IN typescript impossible videly elemelent so testing before
+        * TODO : MAKE lettreObject.get_array_rust()[0] ,  A SIMILAR
+        *  calcule_dboObject.get_compared_array   3-DIM*/
         const output1 = lettreObject.get_array_rust()[0];
         const output2 = lettreObject.get_array_rust()[1];
         console.log("THIS IS OUTPUT 1 FROM WASM ARRAY : " + output1);

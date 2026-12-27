@@ -82,7 +82,7 @@ impl Inventory{
      fixed_array_dummy only exists as the parameter name
      inside create_matrix during function execution:
      No new matrix is created when calling create_matrix.
-     OF THIS THE EFFICIENT DESALLOCATION OF MEMORY IN RUST :
+     OF THIS THE STRICT DESALLOCATION OF MEMORY IN RUST :
      NO NEED GARBAGE COLLECTION.
     */
     pub fn create_matrix(fixed_array_dummy: &mut Array2<char>, i_rows:usize, j_column:usize, element_eme: char)  {
@@ -234,7 +234,7 @@ mod tests {
     #[test]
     fn test_split_only() {
         let _word = Inventory::split_string("testig string");
-        println!("{:?}", word);
+        println!("{:?}", _word);
         // Assert the expected  in testing outcome to ensure
     }
 
