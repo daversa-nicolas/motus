@@ -22,7 +22,7 @@ pub struct Inventory{
 }
 
 /*NOTE PARENT inventory - CHILDREN mots NEED A SEPARATEDS struct*/
-#[derive(Deserialize, Serialize,Debug)]
+#[derive(Deserialize, Serialize, Debug)]
 pub struct Mot{
     #[serde(rename = "@id")]
     id:  String,

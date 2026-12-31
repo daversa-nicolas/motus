@@ -34,9 +34,10 @@ but found () ne correspond pas au comportement normal de std::array::from_fn.
 // IMPLEMENTING METHODS OF CLASS LETTRE
 #[wasm_bindgen]
 impl Lettres {
+
     /*So FROM WASM THE DUMMY ARGUMENT ARRAY A
-    WASM ARRAY Vec<> as ArrayList mutable
-    */
+    WASM ARRAY Vec<> as ArrayList mutable    */
+
     #[wasm_bindgen(constructor)]
     pub fn new(lettre: String, lettre2: String, list_letters: Vec<String>) -> Lettres {
         /*the field list_letters: [String; 6] must be initialized with a fixed-size array of Strings */
@@ -77,12 +78,13 @@ impl Lettres {
         self.inner.lettre.clone()
     }
 
-    /* TODO AN ANTERNAL ARRAY RUST ARRAYC FOR CALCULE OF DATA FOUNDED IN
-     DAO */
+    /* TODO a 3 DIM ARRAY TO ASSIGNEMENT THE ONE DIM ARRAY ONE DIM FROM DOM : MAKE THIS IN CALCULE_DAO CLASS*/
 
     /* OUTPUT OF ARRAY TESTED WITHOUT ERROR */
     /*(Vec<String> with .to_vec()) whenever
-     you want -> Wasm (PKG) -> TYPESCRIPT to receive the full array.*/
+     you want -> Wasm (PKG) -> TYPESCRIPT to receive the full array.
+     THIS IS ONE DIM ARRAY array_rust: [String; 6] FROM DOM :
+     const lettreObject = new Lettres("Atest", "Btest", arrayLettre);*/
     pub fn get_array_rust(& self) -> Vec<String>{
         println!("get list_letters");
         println!("ARRAY RUST {:?}", self.inner.array_rust);

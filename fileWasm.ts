@@ -42,7 +42,7 @@ export function handleClickProduct() {
     console.log("dim array" + arrayLettre.length)
     console.log("firstr elemetn array : " + arrayLettre[0]);
     console.log("second element array : " + arrayLettre[1]);
-    console.log(arrayLettre[2]);
+    console.log("thirdy element array : " + arrayLettre[2]);
     console.log(arrayLettre[3]);
     console.log(arrayLettre[4]);
 
@@ -57,6 +57,14 @@ export function handleClickProduct() {
 
         const lettreObject = new Lettres("Atest", "Btest", arrayLettre);
         const calculeDboObject = new CalculeDbo();
+        /*IMPORT LETTRE OBJECT INITIALISED BY CONTRCUCTOR AND
+        * EXPORTED BY REF :  NO ERASE DATA FROM CLASS LETTRE*/
+        calculeDboObject.import_array1_to_calculearray3(lettreObject);
+/*
+    calculeDboObject.import_array1_to_calculearray3(lettreObject);
+    const cell = calculeDboObject.get_cell(0, 2, 0);   // third letter
+*/
+
 
     try {
         /*IN typescript impossible videly elemelent so testing before

@@ -2,7 +2,7 @@ use std::ffi::c_void;
 /*.f() method on dimension tuples (like (20, 6, 1)) is an
  extension method provided by the ShapeBuilder trait in
   the ndarray crate.*/
-use ndarray::{array, Array2, ShapeBuilder};
+use ndarray::{array, Array2, ShapeBuilder, s};
 use ndarray::Array3;
 /*IMPORT THE FIXED ARRAY FROM CLASS Inventory with data immuable: use crate*/
 use crate::dao::Inventory;
@@ -16,7 +16,7 @@ use crate::*;
 
 
 
-
+#[wasm_bindgen]
 pub struct CalculeDbo{
     letter: char,
     /*ALREADY INITIALISED fixed array_dao in dim IN Inventory class constructor
@@ -34,8 +34,9 @@ pub struct CalculeDbo{
  new ( in named ) and COMPLETLELY CONSTRUCTOR completely_new (
  named in distinguished mode ) to HAVE THE CALLING TO ONLY ONE CONSTRUCTOR
  : NO OVERLOADING EXISTING IN RUST.
- Default CONSTRUCTOR  trait only OUTSIDE CLASS
+ Default CONSTRUCTOR  trait only OUTSIDE CLASS CalculeDbo
  */
+
 impl Default for CalculeDbo {
     // Zero-argument default constructor
     fn default() -> Self {
@@ -47,6 +48,7 @@ impl Default for CalculeDbo {
     }
 }
 
+// BLOCK 1 of SAME CLASS CalculeDbo: using only RUST FUNCTIONS, OBJETS AND FIELDS
 impl CalculeDbo{
 
     // CONSTRUCTOR COMPLETELY IN CLASS
@@ -65,7 +67,7 @@ impl CalculeDbo{
 
 
 
-    pub fn import_fixed_dao(&self) -> &Array2<char> {
+    pub fn import_fixed_dao(&mut self) -> &Array2<char> {
 
         /* phase 1: Create empty instance (zero heap overhead)
         USED #[serde(Default)]*/
@@ -82,17 +84,76 @@ impl CalculeDbo{
 
 
 
-    // pub fn comparing_array3(&self) ->Self   {
-    //     self.muted_array;
-    // }
 
 
 
 }
 
 
+// BLOCK 2 of SAME CLASS CalculeDbo: export and called from TypeScript
+#[wasm_bindgen]
+impl CalculeDbo {
+    #[wasm_bindgen(constructor)]
+    pub fn new_default() -> CalculeDbo {
+        CalculeDbo::default()
+    }
+
+
+    /* CREATING A 3 DIM ARRAY TO ASSIGNEMENT THE ONE DIM ARRAY ONE DIM FROM DOM :
+       MAKE THIS IN CALCULE_DAO CLASS
+       NOT NEED Create empty instance (zero heap overhead)
+       BUT IMPORT AND INSTANCED OBJECT BY REF &mut self*/
+    pub fn import_array1_to_calculearray3(&mut self, lettre: &Lettres) -> Vec<String> {
+        /*10 ROWS - 6 COLUMNS - 4 3DIM*/
+        let mut muted_array = Array3::<char>::default((10, 6, 4).f());
+
+        ///get_array_rust from lib
+        /* phase 1: NOT NEED Create empty instance (zero heap overhead)
+           BUT IMPORT AND INSTANCED OBJECT BY REF &mut self*/
+        let array1 = lettre.get_array_rust();
+
+        /* phase 2: ONE DIM ARRAY TEMPORARY get_array_rust from lib that is FROM DOM
+        const lettreObject = new Lettres("Atest", "Btest", arrayLettre); IN TS
+        */
+        // lettre.get_array_rust();
+
+        // TODO MAKE A TESTING FROM lettre.get_array_rust();
+
+
+        /* ASSIGNEMENT TO ARRAY3 FROM lettre.get_array_rust()
+        ONLY 2 DIM WILL BE MODIFY, 6 COLUMN to 2 DIM (0, .., 0)
+        THE REST STAY AS THEY WERE*/
+        muted_array.slice_mut(s![0, .., 0]).assign(&lettre.get_array_rust());
+
+        // SIMPLY DYNAMIC ARRAY IN RUST : TEMPORARY USE FOR EXPORT IN WASM
+        let mut temp_array : Vec <String> = Vec::new();
+        let mut i = 0;
+        loop {
+
+            temp_array.push(muted_array[[i,0,0]].to_string());
+
+            i=i+1;
+
+            if i==6{
+                break;
+            }
+
+        }
+
+        vec![temp_array]
+
+    }
+
+
+
+}
+
+
+
+
+
     /**TESTING OUTSIDE CLASS, OUTPUT OF FIXED ARRAY fixed_array_dao
-         FOR NUMERICAL CALCULE IN INPUT FROM DOM*/
+ FOR NUMERICAL CALCULE IN INPUT FROM DOM*/
 
 #[cfg(test)]
 

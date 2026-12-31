@@ -16,6 +16,7 @@
       <change beforePath="$PROJECT_DIR$/fileWasm.ts" beforeDir="false" afterPath="$PROJECT_DIR$/fileWasm.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/calcule_dbo.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/calcule_dbo.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/dao.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/dao.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,60 +50,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000000008484" />
-      <entry key="S2" value="1.0054658748912624" />
-      <entry key="S5" value="1.851759677736002" />
-      <entry key="S10" value="7.067910016969281" />
-      <entry key="S30" value="39.7042011853366" />
-      <entry key="S60" value="83.56554628033103" />
-      <entry key="M2" value="136.64251675337192" />
-      <entry key="M5" value="214.9599635581959" />
-      <entry key="M10" value="296.26636439533445" />
-      <entry key="M15" value="355.22845782481824" />
-      <entry key="M30" value="465.613986186468" />
-      <entry key="H1" value="604.6452907116781" />
-      <entry key="H2" value="999.1024255760719" />
-      <entry key="H4" value="2074.301741154925" />
-      <entry key="D1" value="8399.486960441502" />
-      <entry key="W1" value="13348.938739111962" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.000047277064998" />
+      <entry key="S5" value="1.0186163500059555" />
+      <entry key="S10" value="1.1381973080311547" />
+      <entry key="S30" value="1.9891613033095266" />
+      <entry key="S60" value="4.840882119052747" />
+      <entry key="M2" value="14.446297816321838" />
+      <entry key="M5" value="48.37884160435305" />
+      <entry key="M10" value="93.46836415242002" />
+      <entry key="M15" value="133.65151460189296" />
+      <entry key="M30" value="273.4414266464488" />
+      <entry key="H1" value="594.4984423290397" />
+      <entry key="H2" value="1178.0986492108436" />
+      <entry key="H4" value="2311.801913981015" />
+      <entry key="D1" value="9070.94286918748" />
+      <entry key="W1" value="14606.506172685265" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="7.32038710631521E-168" />
-      <entry key="S10" value="2.705621390053504E-84" />
-      <entry key="S30" value="1.3934423572792474E-28" />
-      <entry key="S60" value="1.1804415941838077E-14" />
-      <entry key="M2" value="1.0864812903054485E-7" />
-      <entry key="M5" value="0.0016383583574469652" />
-      <entry key="M10" value="0.04047795321290463" />
-      <entry key="M15" value="0.11810613261860753" />
-      <entry key="M30" value="0.3815606758315629" />
-      <entry key="H1" value="1.1943925064699337" />
-      <entry key="H2" value="3.8760576706776013" />
-      <entry key="H4" value="10.26166593216683" />
-      <entry key="D1" value="59.21221123630887" />
-      <entry key="W1" value="121.85858375741057" />
+      <entry key="MS500" value="2.98283507437332E-213" />
+      <entry key="S2" value="7.390219032934785E-54" />
+      <entry key="S5" value="5.590657978811835E-22" />
+      <entry key="S10" value="2.3644599811976232E-11" />
+      <entry key="S30" value="2.900387968572198E-4" />
+      <entry key="S60" value="0.018679418615910347" />
+      <entry key="M2" value="0.17184679254438115" />
+      <entry key="M5" value="0.7229515105108931" />
+      <entry key="M10" value="1.2005667522107042" />
+      <entry key="M15" value="1.4498142636900826" />
+      <entry key="M30" value="1.9002575801454034" />
+      <entry key="H1" value="2.59127816091639" />
+      <entry key="H2" value="4.3788613708145006" />
+      <entry key="H4" value="9.555986634305032" />
+      <entry key="D1" value="58.24350532047038" />
+      <entry key="W1" value="124.36128290730605" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9395227492140118" />
-      <entry key="MS500" value="0.9876008614462144" />
-      <entry key="S2" value="1.0023413959489669" />
-      <entry key="S5" value="1.8498415483627884" />
-      <entry key="S10" value="7.0648303152764615" />
-      <entry key="S30" value="39.69859130744244" />
-      <entry key="S60" value="83.55884900493866" />
-      <entry key="M2" value="136.63513496698351" />
-      <entry key="M5" value="214.95398268582497" />
-      <entry key="M10" value="296.29919193508687" />
-      <entry key="M15" value="355.33928148709043" />
-      <entry key="M30" value="465.9895817776539" />
-      <entry key="H1" value="605.8348155828636" />
-      <entry key="H2" value="1002.973216809836" />
-      <entry key="H4" value="2084.556653951828" />
-      <entry key="D1" value="8458.692676664412" />
-      <entry key="W1" value="13470.79563667082" />
+      <entry key="MS100" value="1.1628881812059778E-4" />
+      <entry key="MS500" value="0.16334565673664664" />
+      <entry key="S2" value="0.6357656036549861" />
+      <entry key="S5" value="0.8496869438518967" />
+      <entry key="S10" value="1.039168155888899" />
+      <entry key="S30" value="1.9342827116219814" />
+      <entry key="S60" value="4.803882742979076" />
+      <entry key="M2" value="14.54625220460709" />
+      <entry key="M5" value="48.95883639489036" />
+      <entry key="M10" value="94.50911223952266" />
+      <entry key="M15" value="134.95819505141267" />
+      <entry key="M30" value="275.24085945129855" />
+      <entry key="H1" value="597.0224902069683" />
+      <entry key="H2" value="1182.4332958201885" />
+      <entry key="H4" value="2321.3289121946154" />
+      <entry key="D1" value="9129.175506490741" />
+      <entry key="W1" value="14730.865066884744" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -260,23 +261,28 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
           <url>file://$PROJECT_DIR$/src/lib.rs</url>
-          <line>77</line>
+          <line>78</line>
           <option name="timeStamp" value="4" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
           <url>file://$PROJECT_DIR$/src/lib.rs</url>
-          <line>76</line>
+          <line>77</line>
           <option name="timeStamp" value="6" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
           <url>file://$PROJECT_DIR$/src/lib.rs</url>
-          <line>87</line>
+          <line>89</line>
           <option name="timeStamp" value="12" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
           <url>file://$PROJECT_DIR$/src/dao.rs</url>
           <line>130</line>
           <option name="timeStamp" value="13" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
+          <url>file://$PROJECT_DIR$/src/calcule_dbo.rs</url>
+          <line>94</line>
+          <option name="timeStamp" value="15" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/fileWasm.ts</url>
@@ -290,7 +296,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/fileWasm.ts</url>
-          <line>74</line>
+          <line>82</line>
           <option name="timeStamp" value="10" />
         </line-breakpoint>
       </breakpoints>
