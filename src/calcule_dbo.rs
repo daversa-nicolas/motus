@@ -130,7 +130,7 @@ impl CalculeDbo {
         let mut i = 0;
         loop {
 
-            temp_array.push(muted_array[[i,0,0]].to_string());
+            temp_array.push(muted_array[[i, 0, 0]].to_string());
 
             i=i+1;
 
@@ -139,12 +139,15 @@ impl CalculeDbo {
             }
 
         }
+        /*EVALUATE ONLY  ONE VALUE EACH
+        vec!["elem1".to_string() ,"elem2      ".to_string(), "elem3".to_string()]
+        OUTPUT INTERELY ARRAY ONE DIM IT'S POSSIBLE :
+        */
+        temp_array
 
-        vec![temp_array]
 
+        /*TODO TESTING OF temp_array OUTPUT IN WASM*/
     }
-
-
 
 }
 
@@ -152,7 +155,13 @@ impl CalculeDbo {
 
 
 
-    /**TESTING OUTSIDE CLASS, OUTPUT OF FIXED ARRAY fixed_array_dao
+
+
+
+
+
+
+ /**TESTING OUTSIDE CLASS, OUTPUT OF FIXED ARRAY fixed_array_dao
  FOR NUMERICAL CALCULE IN INPUT FROM DOM*/
 
 #[cfg(test)]

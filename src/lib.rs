@@ -78,7 +78,7 @@ impl Lettres {
         self.inner.lettre.clone()
     }
 
-    /* TODO a 3 DIM ARRAY TO ASSIGNEMENT THE ONE DIM ARRAY ONE DIM FROM DOM : MAKE THIS IN CALCULE_DAO CLASS*/
+    /* 3 DIM ARRAY TO ASSIGNEMENT THE ONE DIM ARRAY ONE DIM FROM DOM : MAKE THIS IN CALCULE_DAO CLASS*/
 
     /* OUTPUT OF ARRAY TESTED WITHOUT ERROR */
     /*(Vec<String> with .to_vec()) whenever
