@@ -11,6 +11,7 @@ In Rust, src/lib.rs is the crate root (represented by crate). It is not
 a submodule named lib.
 */
 use crate::*;
+use ndarray::aview1;
 
 
 
@@ -82,11 +83,6 @@ impl CalculeDbo{
 
     }
 
-
-
-
-
-
 }
 
 
@@ -119,13 +115,24 @@ impl CalculeDbo {
 
         // TODO MAKE A TESTING FROM lettre.get_array_rust();
 
-
         /* ASSIGNEMENT TO ARRAY3 FROM lettre.get_array_rust()
         ONLY 2 DIM WILL BE MODIFY, 6 COLUMN to 2 DIM (0, .., 0)
-        THE REST STAY AS THEY WERE*/
-        muted_array.slice_mut(s![0, .., 0]).assign(&lettre.get_array_rust());
+        THE REST STAY AS THEY WERE :
+        ndarray::aview1 creates a 1D ArrayView1<char> over
+        a standard Rust slice or array reference  ELSE
+        MISMATCH TYPE :
+        .assign(...) method in ndarray ->requires<-
+         another ndarray array or view
+        (specifically implementing AsArray / ArrayRef),
+         not a standard Rust fixed-size array [char; 6]
+        Do not add an extra & in front of lettre.get_array_rust():
+        IT'S ALREADY A REFERENCE IN pub fn get_array_rust(&self) -> &[char; 6]
+        IN lib.rs
+        */
+        muted_array.slice_mut(s![0, .., 0])
+            .assign(&aview1(lettre.get_array_rust()));
 
-        // SIMPLY DYNAMIC ARRAY IN RUST : TEMPORARY USE FOR EXPORT IN WASM
+        // SIMPLY DYNAMIC ARRAY IN RUST : TEMPORARY USE FOR EXPORT IN WASM STRING
         let mut temp_array : Vec <String> = Vec::new();
         let mut i = 0;
         loop {
@@ -139,9 +146,9 @@ impl CalculeDbo {
             }
 
         }
-        /*EVALUATE ONLY  ONE VALUE EACH
+        /*1 OPTION - EVALUATE ONLY  ONE VALUE EACH
         vec!["elem1".to_string() ,"elem2      ".to_string(), "elem3".to_string()]
-        OUTPUT INTERELY ARRAY ONE DIM IT'S POSSIBLE :
+        2 OPTION - BETTER OUTPUT IN WASM INTERELY ARRAY ONE DIM , IT'S POSSIBLE :
         */
         temp_array
 
